@@ -1,0 +1,108 @@
+vim9script
+# ed.vim - a bare, black "ed(1)" colorscheme for Vim9
+
+# Guard: reset existing highlights
+hi clear
+if exists('syntax_on')
+  syntax reset
+endif
+
+g:colors_name = 'ed'
+
+# --- Core palette (monochrome) ---
+# Keep everything black/gray. No "colors", just shades.
+const BLACK  = '#000000'
+const GRAY0  = '#0a0a0a'
+const GRAY1  = '#121212'
+const GRAY2  = '#1a1a1a'
+const GRAY3  = '#2a2a2a'
+const GRAY4  = '#3a3a3a'
+const GRAY6  = '#6a6a6a'
+const GRAY8  = '#8a8a8a'
+const WHITE  = '#d0d0d0'
+
+set background=dark
+
+# --- Disable syntax highlighting by default ---
+# (You can still :syntax on later if you really want it.)
+syntax off
+
+# Helper to define highlight groups with gui + cterm fallbacks.
+def HL(group: string, fg: string, bg: string, attr: string = 'NONE')
+  execute $'hi {group} guifg={fg} guibg={bg} gui={attr} ctermfg=NONE ctermbg=NONE cterm={attr}'
+enddef
+
+# --- Editor basics ---
+HL('Normal',       WHITE, BLACK)
+HL('NonText',      GRAY6, BLACK)
+HL('EndOfBuffer',  BLACK, BLACK)
+HL('Whitespace',   GRAY4, BLACK)
+
+HL('CursorLine',   'NONE', GRAY0)
+HL('CursorColumn', 'NONE', GRAY0)
+HL('ColorColumn',  'NONE', GRAY1)
+
+HL('LineNr',       GRAY6, BLACK)
+HL('CursorLineNr', WHITE, BLACK)
+
+HL('SignColumn',   'NONE', BLACK)
+HL('FoldColumn',   GRAY6, BLACK)
+HL('Folded',       GRAY8, BLACK)
+
+HL('StatusLine',   WHITE, GRAY1)
+HL('StatusLineNC', GRAY6, GRAY1)
+HL('VertSplit',    GRAY3, BLACK)
+
+HL('TabLine',      GRAY6, GRAY1)
+HL('TabLineSel',   WHITE, BLACK)
+HL('TabLineFill',  GRAY6, GRAY1)
+
+# --- Search / selection (still subtle) ---
+HL('Visual',       'NONE', GRAY2)
+HL('Search',       BLACK,  GRAY8)
+HL('IncSearch',    BLACK,  WHITE)
+
+# --- Messages / prompts ---
+HL('ModeMsg',      WHITE, BLACK)
+HL('MoreMsg',      WHITE, BLACK)
+HL('Question',     WHITE, BLACK)
+HL('WarningMsg',   WHITE, BLACK)
+HL('ErrorMsg',     WHITE, BLACK, 'bold')
+
+# --- Match parens: dark gray highlighter (your request) ---
+HL('MatchParen',   WHITE, GRAY3)
+
+# --- Completion popup, cmdline popup, general popups ---
+HL('Pmenu',        WHITE, GRAY1)
+HL('PmenuSel',     WHITE, GRAY3)
+HL('PmenuSbar',    'NONE', GRAY2)
+HL('PmenuThumb',   'NONE', GRAY4)
+
+# Vim 9+ floating windows (help popups, hover, etc)
+HL('NormalFloat',  WHITE, GRAY1)
+HL('FloatBorder',  GRAY6, GRAY1)
+HL('FloatTitle',   WHITE, GRAY1, 'bold')
+
+# Cmdline completion (wildmenu)
+HL('WildMenu',     WHITE, GRAY3)
+
+# --- Diagnostics/LSP (make them quiet; keep monochrome) ---
+HL('DiagnosticError', WHITE, BLACK)
+HL('DiagnosticWarn',  WHITE, BLACK)
+HL('DiagnosticInfo',  WHITE, BLACK)
+HL('DiagnosticHint',  WHITE, BLACK)
+HL('DiagnosticOk',    WHITE, BLACK)
+
+# --- Common syntax groups: force everything to Normal (no colors) ---
+# If the user turns :syntax on, keep it monochrome.
+for g in [
+  'Comment', 'Constant', 'String', 'Character', 'Number', 'Boolean', 'Float',
+  'Identifier', 'Function', 'Statement', 'Conditional', 'Repeat', 'Label',
+  'Operator', 'Keyword', 'Exception', 'PreProc', 'Include', 'Define', 'Macro',
+  'PreCondit', 'Type', 'StorageClass', 'Structure', 'Typedef', 'Special',
+  'SpecialChar', 'Tag', 'Delimiter', 'SpecialComment', 'Debug', 'Underlined',
+  'Ignore', 'Error', 'Todo'
+]
+  execute $'hi link {g} Normal'
+endfor
+

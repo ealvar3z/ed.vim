@@ -1,0 +1,38 @@
+ed.vim
+
+NAME
+    ed.vim - minimal terminal Vim colorscheme
+
+DESCRIPTION
+    Monochrome Vim9 colorscheme for terminal Vim.
+
+    Black background.
+    No syntax highlighting.
+    Dark gray UI accents.
+
+FEATURES
+    - cterm-based (256 colors)
+    - syntax disabled
+    - all syntax groups linked to Normal
+    - subtle match-paren highlight
+    - dark popup and menu backgrounds
+
+REQUIREMENTS
+    Vim 9.x
+    256-color terminal
+
+INSTALL
+    Copy to:
+
+        ~/.vim/colors/ed.vim
+        ~/.config/vim/colors/ed.vim
+
+USAGE
+    colorscheme ed
+
+NOTES
+    Inspired by ed(1).
+
+LICENSE
+    Public domain.
+

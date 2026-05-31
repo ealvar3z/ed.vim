@@ -27,6 +27,15 @@ INSTALL
         ~/.vim/colors/ed.vim
         ~/.config/vim/colors/ed.vim
 
+PLUGIN MANAGERS
+    The repo includes the standard:
+	
+	colors/ed.vim
+    
+    layout so plugin managers such as vim-plug can load it with:
+
+	colorscheme ed
+
 USAGE
     colorscheme ed
 

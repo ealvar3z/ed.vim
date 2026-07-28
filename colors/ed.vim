@@ -23,9 +23,9 @@ const WHITE  = '#d0d0d0'
 
 set background=dark
 
-# --- Disable syntax highlighting by default ---
-# (You can still :syntax on later if you really want it.)
-syntax off
+# Enable syntax recognition so comments can be distinguished. All other common
+# syntax groups are linked back to Normal below.
+syntax enable
 
 # Helper to define highlight groups with gui + cterm fallbacks.
 def HL(group: string, fg: string, bg: string, attr: string = 'NONE')
@@ -93,16 +93,18 @@ HL('DiagnosticInfo',  WHITE, BLACK)
 HL('DiagnosticHint',  WHITE, BLACK)
 HL('DiagnosticOk',    WHITE, BLACK)
 
-# --- Common syntax groups: force everything to Normal (no colors) ---
-# If the user turns :syntax on, keep it monochrome.
+# --- Comments: the only syntax element distinguished from Normal ---
+execute $'hi Comment guifg={GRAY6} guibg={BLACK} gui=NONE ctermfg=242 ctermbg=NONE cterm=NONE'
+hi link SpecialComment Comment
+hi link Todo Comment
+
+# --- Common syntax groups: force everything else to Normal ---
 for g in [
-  'Comment', 'Constant', 'String', 'Character', 'Number', 'Boolean', 'Float',
+  'Constant', 'String', 'Character', 'Number', 'Boolean', 'Float',
   'Identifier', 'Function', 'Statement', 'Conditional', 'Repeat', 'Label',
   'Operator', 'Keyword', 'Exception', 'PreProc', 'Include', 'Define', 'Macro',
   'PreCondit', 'Type', 'StorageClass', 'Structure', 'Typedef', 'Special',
-  'SpecialChar', 'Tag', 'Delimiter', 'SpecialComment', 'Debug', 'Underlined',
-  'Ignore', 'Error', 'Todo'
+  'SpecialChar', 'Tag', 'Delimiter', 'Debug', 'Underlined', 'Ignore', 'Error'
 ]
   execute $'hi link {g} Normal'
 endfor
-

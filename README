@@ -4,16 +4,17 @@ NAME
     ed.vim - minimal terminal Vim colorscheme
 
 DESCRIPTION
-    Monochrome Vim9 colorscheme for terminal Vim.
+    Near-monochrome Vim9 colorscheme for terminal Vim.
 
     Black background.
-    No syntax highlighting.
+    Dark gray comments.
+    All other syntax matches the normal text.
     Dark gray UI accents.
 
 FEATURES
     - cterm-based (256 colors)
-    - syntax disabled
-    - all syntax groups linked to Normal
+    - syntax enabled for comment recognition
+    - comments use dark gray; all other syntax groups link to Normal
     - subtle match-paren highlight
     - dark popup and menu backgrounds
 
@@ -44,4 +45,3 @@ NOTES
 
 LICENSE
     Public domain.
-

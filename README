@@ -14,7 +14,7 @@ DESCRIPTION
 FEATURES
     - cterm-based (256 colors)
     - syntax enabled for comment recognition
-    - comments use dark gray; all other syntax groups link to Normal
+    - comments use dark gray; all other filetype syntax is forced to Normal
     - subtle match-paren highlight
     - dark popup and menu backgrounds
 

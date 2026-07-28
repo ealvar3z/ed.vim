@@ -23,6 +23,12 @@ const WHITE  = '#d0d0d0'
 
 set background=dark
 
+# Avoid firing an autocommand from a previous load while this script is being
+# sourced again.
+augroup ed_monochrome_syntax
+  autocmd!
+augroup END
+
 # Enable syntax recognition so comments can be distinguished. All other common
 # syntax groups are linked back to Normal below.
 syntax enable
@@ -108,3 +114,39 @@ for g in [
 ]
   execute $'hi link {g} Normal'
 endfor
+
+# Filetype syntax scripts can define their own highlight groups instead of
+# linking through the common groups above. Flatten those groups after each
+# syntax load, preserving only comments.
+def MonochromeSyntax()
+  var comments: list<string> = []
+  var code: list<string> = []
+
+  for line in split(execute('silent syntax list'), "\n")
+    var group = matchstr(line, '^\S\+\ze\s\+xxx')
+    if empty(group)
+      continue
+    endif
+
+    var target = synIDattr(synIDtrans(hlID(group)), 'name')
+    if group =~? '\%(comment\|todo\)' || index(['Comment', 'SpecialComment', 'Todo'], target) >= 0
+      add(comments, group)
+    else
+      add(code, group)
+    endif
+  endfor
+
+  for group in code
+    execute $'hi! link {group} Normal'
+  endfor
+  for group in comments
+    execute $'hi! link {group} Comment'
+  endfor
+enddef
+
+augroup ed_monochrome_syntax
+  autocmd!
+  autocmd Syntax * MonochromeSyntax()
+augroup END
+
+MonochromeSyntax()
